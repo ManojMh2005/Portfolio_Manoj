@@ -3,7 +3,7 @@ import {
   Github, Linkedin, Mail, Phone, MapPin, ArrowUpRight, Download,
   Smartphone, Server, Sparkles, Rocket, ShieldCheck, Database, GraduationCap,
   FileSpreadsheet, Terminal, Gauge, TrendingUp, Workflow, BookOpen,
-  Users, Layers, RefreshCw, LayoutDashboard,
+  Users, Layers, RefreshCw, LayoutDashboard, ScanLine,
 } from "lucide-react";
 import { submitContactMessage, sendContactEmail, sendAutoReply, logResumeDownload } from "./firebase.js";
 
@@ -66,7 +66,7 @@ const skillGroups = [
   { title: "Data Engineering Basics", icon: Workflow, items: ["ETL", "REST APIs", "Git / GitHub","CI/CD Automation"] },
   { title: "AI & Cloud", icon: Sparkles, items: ["Generative AI", "Google AI Studio", "Gemini API", "AWS EC2"] },
   // { title: "Engineering Background", icon: Smartphone, items: ["Kotlin", "Jetpack Compose", "Java", "Node.js", "Firebase"] },
-  { title: "Currently Learning", icon: BookOpen, items: ["Snowflake", "Statistics","PySpark", "Machine Learning"] },
+  { title: "Currently Learning", icon: BookOpen, items: ["Snowflake", "Statistics","PySpark", "Machine Learning","Deep Learning"] },
 ];
 
 const services = [
@@ -78,6 +78,7 @@ const services = [
 const projectLinks = {
   ecommerce: "https://github.com/ManojMh2005/Blinkit_Dashboard.git",
   upi: "https://github.com/ManojMh2005/UPI-Pipelines.git",
+  OMR : "https://github.com/ManojMh2005/OMR-ANALYZER.git",
   
 };
 
@@ -176,13 +177,12 @@ export default function App() {
           <Reveal className="about-text">
             <h2 className="section-title">Engineering Scalable Solutions. Delivering Measurable Impact.</h2>
             <p style={{ marginTop: 20 }}>
-              Data Analyst with a Computer Science degree (B.E., CGPA 8.4, 2026). Skilled in SQL, Python (Pandas, NumPy),
-              Power BI and Advanced Excel for data cleaning, exploratory analysis, KPI reporting and dashboards. Built end-to-end analytics
-              projects on real Indian datasets. Strong engineering foundation with growing focus on ETL, data modeling and Snowflake.
+              Computer Science Engineering graduate (B.E. 2026, CGPA 8.4/10) with internship experience in Data Science, and Generative AI with Python Full Stack development.
+              Skilled in Python, SQL, Machine Learning and Power BI. Built a UPI payments ETL pipeline on Snowflake, a Blinkit sales and customer analytics dashboard, and an OMR analyzer using CNN and OpenCV, with a co-authored IJRASET publication.
             </p>
-            <p><p>
-  I'm building data pipelines in Python and SQL that move raw data into layered tables (RAW, STAGING, MART), add data-quality checks and refresh on a schedule with GitHub Actions, so Power BI dashboards always run on clean data. Available for freelance collaborations and full-time opportunities.
-</p>.</p>
+            <p style={{ marginTop: 20 }}>
+              I'm building data pipelines in Python and SQL that move raw data into layered tables (RAW, STAGING, MART), add data-quality checks and refresh on a schedule with GitHub Actions, so Power BI dashboards always run on clean data. Available for freelance collaborations and full-time opportunities.
+            </p>
           </Reveal>
           <Reveal delay={100}>
             <div className="education-card">
@@ -224,7 +224,7 @@ export default function App() {
       {/* PROJECTS */}
       <section id="projects">
         <Reveal><div className="eyebrow">Hands-On Projects</div></Reveal>
-        <Reveal><h2 className="section-title">Three builds that show how I work with data end-to-end.</h2></Reveal>
+        <Reveal><h2 className="section-title">Four builds that show how I work with data end-to-end.</h2></Reveal>
 
         <Reveal>
           <div className="project-featured">
@@ -241,6 +241,7 @@ export default function App() {
                 <div className="feature-row"><Users /><div><div className="t">Customer Insights</div><div className="d">RFM segmentation, Pareto analysis, delivery-vs-review impact and business recommendations.</div></div></div>
               </div>
               <div>{["MySQL", "Advanced Excel", "Power BI", "DAX", "Statistics"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+              <RepoLink href={projectLinks.ecommerce} />
             </div>
             <div className="project-visual">
               <Gauge size={64} color="var(--accent)" strokeWidth={1.2} />
@@ -264,6 +265,7 @@ export default function App() {
                 <div className="feature-row"><Gauge /><div><div className="t">Power BI Dashboard</div><div className="d">Volume, value and growth trends.</div></div></div>
               </div>
               <div>{["Python", "Pandas", "Requests", "Snowflake", "SQL", "GitHub Actions", "Power BI"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+              <RepoLink href={projectLinks.upi} />
             </div>
           </div>
         </Reveal>
@@ -286,22 +288,56 @@ export default function App() {
             </div>
           </div>
         </Reveal>
+
+        <Reveal delay={300}>
+          <div className="project-featured">
+            <div>
+              <div className="project-tag">Machine Learning · 2025</div>
+              <h3>Automated OMR Analyzer Using ML &amp; Image Processing</h3>
+              <p className="lede">Automated OMR evaluation using CNN-based ML modules and OpenCV image processing.</p>
+              <div className="feature-list">
+                <div className="feature-row"><Layers /><div><div className="t">Image Processing</div><div className="d">OpenCV grayscale conversion, thresholding and contour detection.</div></div></div>
+                <div className="feature-row"><Server /><div><div className="t">Report Generation</div><div className="d">Flask REST APIs for generating reports.</div></div></div>
+                <div className="feature-row"><ShieldCheck /><div><div className="t">Testing</div><div className="d">Tested across datasets under varying lighting and noise.</div></div></div>
+                <div className="feature-row"><BookOpen /><div><div className="t">Research Publication</div><div className="d">Co-authored an IJRASET research paper.</div></div></div>
+              </div>
+              <div>{["Python", "Django", "Flask", "OpenCV", "CNN", "Scikit-learn"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+              <RepoLink href={projectLinks.OMR} />
+            </div>
+            <div className="project-visual">
+              <ScanLine size={64} color="var(--accent)" strokeWidth={1.2} />
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* INTERNSHIP */}
       <section id="internship">
         <Reveal><div className="eyebrow">Internship Experience</div></Reveal>
-        <Reveal><h2 className="section-title">Hands-on experience in data science and GenAI.</h2></Reveal>
-        <Reveal><p className="section-lead">Applying Python and Generative AI tools to data science tasks.</p></Reveal>
+        <Reveal><h2 className="section-title">Hands-on experience in data science, GenAI and full-stack development.</h2></Reveal>
+        <Reveal><p className="section-lead">Three internships across data analysis, Android with Generative AI, and Python full-stack development.</p></Reveal>
 
         <Reveal delay={150}>
           <div className="other-work-grid">
             <div className="other-work-card">
-              <span className="tag">Internship — Palle Technologies (AUG 2026 – In Progress)</span>
-              <h3>Data Science Intern (Gen AI)</h3>
-              {/* TODO: replace this line with what you actually worked on and built */}
-              <p>Data science and Generative AI work using Python and Google AI Studio.</p>
-              <div>{["Python", "Generative AI", "Google AI Studio"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+              <span className="tag">Palle Technologies, Bangalore · Aug 2026 – Present</span>
+              <h3>Data Science Intern</h3>
+              <p>Developing Python workflows (Pandas, NumPy) for data cleaning, transformation and exploratory data analysis (EDA) to surface actionable insights.</p>
+              <p>Validating AI-generated outputs and documenting workflows for reproducibility.</p>
+              <div>{["Python", "Pandas", "NumPy", "EDA", "Generative AI", "Google AI Studio"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+            </div>
+            <div className="other-work-card">
+              <span className="tag">MindMatrix.io · Feb 2026 – Jun 2026</span>
+              <h3>Android &amp; Generative AI Development Intern</h3>
+              <p>Worked on Android and Generative AI (GenAI) application development.</p>
+              <div>{["Android", "Generative AI"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
+            </div>
+            <div className="other-work-card">
+              <span className="tag">The Developers Arena · Dec 2025 – Feb 2026</span>
+              <h3>Python Full Stack Development Intern</h3>
+              <p>Developed and tested authentication systems and REST APIs using Python, Django and MySQL.</p>
+              <p>Debugged functional defects across the SDLC while collaborating with developers and stakeholders.</p>
+              <div>{["Python", "Django", "MySQL", "REST APIs"].map((t) => <span className="chip" key={t}>{t}</span>)}</div>
             </div>
           </div>
         </Reveal>
